@@ -1,7 +1,9 @@
 // Core shared types for VeriMesh verification engine.
 export type Verdict = "Verified" | "Partially Supported" | "Contested" | "Unverified";
 export type Stance = "support" | "contradict" | "neutral";
-export type RouteKind = "bittensor-subnet" | "public-source";
+export type RouteKind = "bittensor-subnet" | "bittensor-chain" | "public-source" | "unconfirmed-gateway";
+export type WorkerStatus = "ok" | "failed" | "skipped" | "timeout";
+export type AuthMode = "none" | "env" | "request";
 
 export interface Citation {
   title: string;
@@ -30,6 +32,13 @@ export interface WorkerResult {
   /** evidence keyed by sub-claim index */
   evidence: WorkerEvidence[];
   error?: string;
+  status?: WorkerStatus;
+  /** How this worker was authorized for the run. Keys themselves are never recorded. */
+  auth?: AuthMode;
+  attempts?: number;
+  /** Present when a primary route failed and a documented fallback answered, or when the worker was skipped. */
+  note?: string;
+  netuid?: number;
 }
 
 export interface SubClaim {
@@ -61,6 +70,12 @@ export interface VerificationReport {
   citations: Citation[];
   routesUsed: string[];
   elapsedMs: number;
+  /** SHA-256 over the claim, verdict, citations, and worker routes. Not a chain anchor. */
+  receipt?: string;
+  subnetWorkersRan?: string[];
+  /** Distinct subnet netuids that answered. Two SN19 routes still count as one subnet. */
+  subnetNetuidsRan?: number[];
+  chainBlock?: number | null;
 }
 
 export interface MatrixCell {
@@ -68,10 +83,24 @@ export interface MatrixCell {
   weight: number;
 }
 
+export interface SubnetKeys {
+  chutes?: string;
+  desearch?: string;
+  corcel?: string;
+  sybil?: string;
+  kitani?: string;
+}
+
+export interface WorkerContext {
+  keys: SubnetKeys;
+  auth: Partial<Record<keyof SubnetKeys, AuthMode>>;
+}
+
 export interface Worker {
   id: string;
   label: string;
   routeKind: RouteKind;
-  available(): boolean;
-  run(subClaims: SubClaim[]): Promise<WorkerResult>;
+  netuid?: number;
+  available(ctx?: WorkerContext): boolean;
+  run(subClaims: SubClaim[], ctx?: WorkerContext): Promise<WorkerResult>;
 }
