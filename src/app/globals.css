@@ -44,3 +44,14 @@ html, body {
 .cell-support { background: #A7F3D0; }
 .cell-contradict { background: #FECACA; }
 .cell-neutral { background: #E5E7EB; }
+
+.panel {
+  border: 1px solid var(--color-line);
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 1px 0 rgba(17,24,39,0.03), 0 10px 30px rgba(17,24,39,0.04);
+}
+
+.badge-subnet { color: var(--color-emerald); background: var(--color-emerald-soft); }
+.badge-chain { color: #1E3A5F; background: #E8EEF5; }
+.badge-public { color: var(--color-ink-soft); background: var(--color-paper-2); }
+.badge-skip { color: var(--color-amber); background: var(--color-amber-soft); }

@@ -1,5 +1,5 @@
 "use client";
-import type { VerificationReport, Verdict } from "@/lib/types";
+import type { VerificationReport, Verdict, RouteKind } from "@/lib/types";
 
 function verdictClass(v: Verdict) {
   if (v === "Verified") return "verdict-verified";
@@ -14,6 +14,20 @@ function cellClass(stance: string) {
   return "cell-neutral";
 }
 
+function routeBadge(kind: RouteKind) {
+  if (kind === "bittensor-subnet") return "badge-subnet";
+  if (kind === "bittensor-chain") return "badge-chain";
+  if (kind === "unconfirmed-gateway") return "badge-skip";
+  return "badge-public";
+}
+
+function routeLabel(kind: RouteKind) {
+  if (kind === "bittensor-subnet") return "Bittensor subnet";
+  if (kind === "bittensor-chain") return "Finney fallback · not a subnet";
+  if (kind === "unconfirmed-gateway") return "Gateway · mapping unconfirmed";
+  return "Public source";
+}
+
 function toMarkdown(r: VerificationReport): string {
   const lines = [
     "# VeriMesh Report — " + r.verdict + " (" + r.confidence + "%)",
@@ -21,14 +35,21 @@ function toMarkdown(r: VerificationReport): string {
     "> " + r.input.replace(/\n/g, " "),
     "",
     "- **Report ID:** " + r.id,
+    "- **Receipt:** " + (r.receipt || "n/a"),
     "- **Created:** " + r.createdAt,
     "- **Elapsed:** " + r.elapsedMs + "ms",
     "- **Routes:** " + (r.routesUsed.join("; ") || "none"),
+    "- **Subnet workers that ran:** " + ((r.subnetWorkersRan || []).join(", ") || "none"),
+    "- **Subnet netuids that ran:** " + ((r.subnetNetuidsRan || []).join(", ") || "none"),
     "",
     "## Sub-claims",
   ];
   for (const s of r.subClaims) {
     lines.push("- **" + s.stance.toUpperCase() + "** (" + s.confidence + "%): " + s.subClaim.text);
+  }
+  lines.push("", "## Workers");
+  for (const w of r.workers) {
+    lines.push("- " + w.label + " · " + (w.status || (w.ok ? "ok" : "fail")) + " · " + w.latencyMs + "ms · " + w.route);
   }
   lines.push("", "## Citations");
   for (const c of r.citations) lines.push("- [" + c.title + "](" + c.url + ")" + (c.snippet ? " — " + c.snippet : ""));
@@ -41,8 +62,11 @@ export function ReportView({ report }: { report: VerificationReport }) {
     await navigator.clipboard.writeText(text);
   }
 
+  const ran = report.subnetWorkersRan || [];
+  const netuids = report.subnetNetuidsRan || [];
+
   return (
-    <section className="rounded-2xl border border-[var(--color-line)] bg-white shadow-sm overflow-hidden">
+    <section className="panel rounded-2xl overflow-hidden">
       <header className="flex flex-wrap items-center gap-3 border-b border-[var(--color-line)] px-5 py-4">
         <span className={"rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase " + verdictClass(report.verdict)}>
           {report.verdict}
@@ -54,6 +78,18 @@ export function ReportView({ report }: { report: VerificationReport }) {
           <button onClick={() => copy("json")} className="rounded-md border border-[var(--color-line)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--color-paper)]">Copy JSON</button>
         </div>
       </header>
+
+      <div className="border-b border-[var(--color-line)] bg-[var(--color-paper)] px-5 py-3 text-xs text-[var(--color-ink-soft)]">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono">
+          <span>receipt {report.receipt ? report.receipt.slice(0, 16) : "—"}</span>
+          <span>{report.elapsedMs}ms total</span>
+          <span>subnet workers ran: {ran.length ? ran.join(", ") : "none"}</span>
+          <span>netuids: {netuids.length ? netuids.map((n) => "SN" + n).join(", ") : "none"}</span>
+        </div>
+        <p className="mt-1 text-[11px] text-[var(--color-muted)]">
+          A route is labelled SN19 or SN75 only when that subnet answered. A Finney fallback is chain provenance, not a subnet run. Two SN19 hosts still count as one subnet.
+        </p>
+      </div>
 
       <div className="grid gap-6 p-5 md:grid-cols-5">
         <div className="md:col-span-3 space-y-4">
@@ -116,13 +152,23 @@ export function ReportView({ report }: { report: VerificationReport }) {
                       <div className="font-mono text-[10px] text-[var(--color-muted)]">{w.route}</div>
                     </div>
                     <div className="text-right">
-                      <div className={"text-[10px] uppercase tracking-wider " + (w.ok ? "text-[var(--color-emerald)]" : "text-[var(--color-terra)]")}>{w.ok ? "ok" : "fail"}</div>
+                      <div className={"text-[10px] uppercase tracking-wider " + (w.ok ? "text-[var(--color-emerald)]" : w.status === "skipped" ? "text-[var(--color-muted)]" : "text-[var(--color-amber)]")}>
+                        {w.status || (w.ok ? "ok" : "fail")}
+                      </div>
                       <div className="font-mono text-xs">{w.latencyMs}ms</div>
                     </div>
                   </div>
-                  {w.routeKind === "bittensor-subnet" && (
-                    <div className="mt-1.5 inline-block rounded bg-[var(--color-emerald-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-emerald)]">Bittensor subnet</div>
-                  )}
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    <span className={"inline-block rounded px-1.5 py-0.5 text-[10px] font-medium " + routeBadge(w.routeKind)}>{routeLabel(w.routeKind)}</span>
+                    {w.auth && w.auth !== "none" && (
+                      <span className="inline-block rounded bg-[var(--color-paper-2)] px-1.5 py-0.5 text-[10px]">auth {w.auth}</span>
+                    )}
+                    {w.attempts && w.attempts > 1 && (
+                      <span className="inline-block rounded bg-[var(--color-paper-2)] px-1.5 py-0.5 text-[10px]">{w.attempts} attempts</span>
+                    )}
+                  </div>
+                  {w.note && <p className="mt-1 text-[11px] text-[var(--color-muted)]">{w.note}</p>}
+                  {w.error && <p className="mt-1 text-[11px] text-[var(--color-terra)]">{w.error}</p>}
                 </li>
               ))}
             </ul>

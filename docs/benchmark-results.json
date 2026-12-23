@@ -1,0 +1,559 @@
+{
+  "measuredAt": "2026-12-23T09:48:03.037Z",
+  "mode": "keyless-live",
+  "claims": 22,
+  "passed": 22,
+  "failed": 0,
+  "medianLatencyMs": 324,
+  "subnetWorkersRan": [
+    "sn19",
+    "sn19-evm",
+    "sn75"
+  ],
+  "subnetNetuidsRan": [
+    19,
+    75
+  ],
+  "rows": [
+    {
+      "id": "sci-water",
+      "claim": "Water boils at 100 degrees Celsius at standard atmospheric pressure.",
+      "expect": "supported",
+      "verdict": "Verified",
+      "confidence": 63,
+      "pass": true,
+      "elapsedMs": 5503,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Water"
+      ]
+    },
+    {
+      "id": "sci-einstein",
+      "claim": "Einstein published the special theory of relativity in 1905.",
+      "expect": "supported",
+      "verdict": "Verified",
+      "confidence": 63,
+      "pass": true,
+      "elapsedMs": 5502,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Albert Einstein"
+      ]
+    },
+    {
+      "id": "sci-false-boil",
+      "claim": "Water boils at 50 degrees Celsius at standard atmospheric pressure.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 60,
+      "pass": true,
+      "elapsedMs": 5502,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Water"
+      ]
+    },
+    {
+      "id": "btc-false",
+      "claim": "Bitcoin trades above $1,000,000 USD.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 63,
+      "pass": true,
+      "elapsedMs": 5501,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Bitcoin",
+        "Bitcoin (BTC) — live market data"
+      ]
+    },
+    {
+      "id": "tao-trillion",
+      "claim": "TAO has a market cap above 1 trillion dollars.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 63,
+      "pass": true,
+      "elapsedMs": 5501,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "fr.wikipedia.org plaintext extract (no English Bittensor article)",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Bittensor — French Wikipedia",
+        "Bittensor (TAO) — live market data"
+      ]
+    },
+    {
+      "id": "tao-exists",
+      "claim": "Bittensor's native token is TAO.",
+      "expect": "supported",
+      "verdict": "Verified",
+      "confidence": 83,
+      "pass": true,
+      "elapsedMs": 5502,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "fr.wikipedia.org plaintext extract (no English Bittensor article)",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Bittensor — French Wikipedia",
+        "Bittensor (TAO) — live market data"
+      ]
+    },
+    {
+      "id": "sn64-chutes",
+      "claim": "Bittensor subnet 64 is Chutes.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 325,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN64 Chutes — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn22-desearch",
+      "claim": "Bittensor subnet 22 is Desearch.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 276,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN22 Desearch — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn4-targon",
+      "claim": "Bittensor subnet 4 is Targon.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 266,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN4 Targon — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn18-zeus",
+      "claim": "Bittensor subnet 18 is Zeus.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 254,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN18 Zeus — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn19-blockmachine",
+      "claim": "Bittensor subnet 19 is blockmachine.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 294,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN19 blockmachine — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn132-kitani",
+      "claim": "Bittensor subnet 132 is kitani.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 314,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN132 kitani — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn19-not-chutes",
+      "claim": "Bittensor subnet 19 is Chutes.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 57,
+      "pass": true,
+      "elapsedMs": 274,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN19 blockmachine — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn18-not-corcel",
+      "claim": "Bittensor subnet 18 is Corcel.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 57,
+      "pass": true,
+      "elapsedMs": 251,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN18 Zeus — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "sn64-not-desearch",
+      "claim": "Bittensor subnet 64 is Desearch.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 57,
+      "pass": true,
+      "elapsedMs": 323,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "SN64 Chutes — SN19 blockmachine RPC"
+      ]
+    },
+    {
+      "id": "bt-network",
+      "claim": "Bittensor is a decentralized machine learning network.",
+      "expect": "supported",
+      "verdict": "Verified",
+      "confidence": 63,
+      "pass": true,
+      "elapsedMs": 5502,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "fr.wikipedia.org plaintext extract (no English Bittensor article)",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Bittensor — French Wikipedia"
+      ]
+    },
+    {
+      "id": "unknown",
+      "claim": "The lost city of Zorathia was founded in 1204 by Queen Melisande of the Glass Sea.",
+      "expect": "unverified",
+      "verdict": "Unverified",
+      "confidence": 0,
+      "pass": true,
+      "elapsedMs": 2936,
+      "subnetWorkersRan": [
+        "sn19"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": []
+    },
+    {
+      "id": "base-chain-id",
+      "claim": "Base chain id is 8453.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 57,
+      "pass": true,
+      "elapsedMs": 44,
+      "subnetWorkersRan": [
+        "sn19",
+        "sn19-evm"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "rpc-base.blockmachine.io eth_chainId / eth_getCode",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "base chain id via SN19"
+      ]
+    },
+    {
+      "id": "base-chain-id-wrong",
+      "claim": "Base chain id is 1.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 57,
+      "pass": true,
+      "elapsedMs": 21,
+      "subnetWorkersRan": [
+        "sn19",
+        "sn19-evm"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "rpc-base.blockmachine.io eth_chainId / eth_getCode",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "base chain id via SN19"
+      ]
+    },
+    {
+      "id": "usdc-base",
+      "claim": "USDC is deployed on Base.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 20,
+      "subnetWorkersRan": [
+        "sn19",
+        "sn19-evm"
+      ],
+      "subnetNetuidsRan": [
+        19
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "rpc-base.blockmachine.io eth_chainId / eth_getCode",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "USDC on base via SN19"
+      ]
+    },
+    {
+      "id": "hippius-qwen",
+      "claim": "Hippius SN75 stores the model archive/Qwen3-0.6B.",
+      "expect": "supported",
+      "verdict": "Partially Supported",
+      "confidence": 57,
+      "pass": true,
+      "elapsedMs": 750,
+      "subnetWorkersRan": [
+        "sn19",
+        "sn75"
+      ],
+      "subnetNetuidsRan": [
+        19,
+        75
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "api.hippius.com/api/models + hub.hippius.com model card",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "archive/Qwen3-0.6B — Hippius SN75 index"
+      ]
+    },
+    {
+      "id": "hippius-missing",
+      "claim": "Hippius SN75 stores the model not-a-real-model-zz9.",
+      "expect": "contradicted",
+      "verdict": "Contested",
+      "confidence": 53,
+      "pass": true,
+      "elapsedMs": 357,
+      "subnetWorkersRan": [
+        "sn19",
+        "sn75"
+      ],
+      "subnetNetuidsRan": [
+        19,
+        75
+      ],
+      "routesUsed": [
+        "rpc.blockmachine.io subnetInfo_getAllDynamicInfo",
+        "api.hippius.com/api/models + hub.hippius.com model card",
+        "en.wikipedia.org plaintext extract",
+        "api.crossref.org works",
+        "api.coingecko.com v3 search + simple/price, coins fallback"
+      ],
+      "citations": [
+        "Hippius model index"
+      ]
+    }
+  ],
+  "notes": [
+    "Measured against a local VeriMesh server with no subnet API keys.",
+    "The runner waits 2.5 seconds between claims so free public APIs are not burst-limited.",
+    "Pass means the verdict family matched the label: supported = Verified or Partially Supported; contradicted = Contested; unverified = Unverified.",
+    "Keyless subnet workers that answered: sn19, sn19-evm, sn75. Distinct netuids: SN19, SN75. A Finney fallback is not counted."
+  ]
+}

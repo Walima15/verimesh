@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3100",
     "lint": "next lint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "benchmark": "node scripts/run-benchmark.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",

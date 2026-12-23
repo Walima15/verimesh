@@ -27,7 +27,7 @@ export function overlapScore(claim: string, evidence: string): number {
 
 export function extractNumbers(text: string): number[] {
   const out: number[] = [];
-  const re = /\$?\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s?(k|m|b|bn|billion|million|thousand|%)?/gi;
+  const re = /\$?\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s?(k|m|b|bn|t|tn|billion|million|thousand|trillion|%)?/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
     let n = parseFloat(m[1].replace(/,/g, ""));
@@ -35,6 +35,7 @@ export function extractNumbers(text: string): number[] {
     if (u === "k" || u === "thousand") n *= 1e3;
     else if (u === "m" || u === "million") n *= 1e6;
     else if (u === "b" || u === "bn" || u === "billion") n *= 1e9;
+    else if (u === "t" || u === "tn" || u === "trillion") n *= 1e12;
     out.push(n);
   }
   return out;
@@ -50,4 +51,16 @@ export function numericConflict(a: number, b: number, tolerance = 0.25): boolean
   const big = Math.max(Math.abs(a), Math.abs(b));
   if (big === 0) return false;
   return Math.abs(a - b) / big > tolerance;
+}
+
+export function foldText(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/décentralisé|decentralise/g, "decentralized")
+    .replace(/reseau/g, "network")
+    .replace(/protocole/g, "protocol")
+    .replace(/apprentissage automatique/g, "machine learning")
+    .replace(/intelligence artificielle/g, "artificial intelligence");
 }
